@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply min-h-full scroll-smooth antialiased bg-zinc-50 dark:bg-zinc-950;
+  }
+
+  body {
+    @apply min-h-full bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+  }
+
+  #root {
+    @apply min-h-full bg-zinc-50 dark:bg-zinc-950;
+  }
+
+  ::selection {
+    @apply bg-yt-red/30 text-zinc-900 dark:text-white;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-zinc-200/80 bg-white shadow-card dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-card-dark;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-yt-red px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-yt-red-dark active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 active:scale-[0.98] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 text-zinc-900 placeholder-zinc-400 transition-colors focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-zinc-500 dark:focus:bg-zinc-800;
+  }
+
+  .input-error {
+    @apply border-red-400 focus:border-red-400 focus:ring-red-100 dark:border-red-600 dark:focus:ring-red-900/30;
+  }
+
+  .stat-label {
+    @apply text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400;
+  }
+
+  .stat-value {
+    @apply font-mono text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.zinc.300') transparent;
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: theme('colors.zinc.600') transparent;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  header,
+  footer,
+  .print\\:hidden {
+    display: none !important;
+  }
+
+  #print-area {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    border: 1px solid #e4e4e7 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
