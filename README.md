@@ -7,13 +7,13 @@
 Paste a playlist URL → get total duration, analytics, progress tracking, and PDF export.  
 **100% free · No login · Data stays in your browser**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://youtube-playlist-calculator-seven.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://playlist-calc.vercel.app)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-**[Live App](https://youtube-playlist-calculator-seven.vercel.app)** · **[GitHub Repo](https://github.com/subhm2004/YouTube_Playlist_Calculator)**
+**[Live App](https://playlist-calc.vercel.app)** · **[GitHub Repo](https://github.com/subhm2004/PlaylistCalc)**
 
 Built by **Shubham Malik** · [@subhm2004](https://github.com/subhm2004)
 
@@ -60,8 +60,8 @@ Beyond total duration, it gives you per-video breakdowns, watch progress trackin
 
 | | |
 |---|---|
-| **Live Demo** | [youtube-playlist-calculator-seven.vercel.app](https://youtube-playlist-calculator-seven.vercel.app) |
-| **Repository** | [github.com/subhm2004/YouTube_Playlist_Calculator](https://github.com/subhm2004/YouTube_Playlist_Calculator) |
+| **Live Demo** | [playlist-calc.vercel.app](https://playlist-calc.vercel.app) |
+| **Repository** | [github.com/subhm2004/PlaylistCalc](https://github.com/subhm2004/PlaylistCalc) |
 | **Languages** | English + Hindi (हिंदी) |
 | **Auth required** | None |
 | **Cost** | Free & open source (MIT) |
@@ -237,7 +237,7 @@ Click Refresh  →  force fresh fetch   →  update cache
 | Paste playlist URL | Full video breakdown | Binge score, timeline, channels |
 | Analyze / Compare / Merge tabs | Progress tracking | Study estimator |
 
-**Try it live:** [youtube-playlist-calculator-seven.vercel.app](https://youtube-playlist-calculator-seven.vercel.app)
+**Try it live:** [playlist-calc.vercel.app](https://playlist-calc.vercel.app)
 
 ---
 
@@ -310,10 +310,10 @@ type ViewState =
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/subhm2004/YouTube_Playlist_Calculator.git
+git clone https://github.com/subhm2004/PlaylistCalc.git
 
 # 2. Enter project directory
-cd YouTube_Playlist_Calculator
+cd PlaylistCalc
 
 # 3. Install dependencies
 npm install
@@ -389,7 +389,7 @@ Click **Edit API key** and set:
 - Add referrers:
   ```
   http://localhost:5173/*
-  https://youtube-playlist-calculator-seven.vercel.app/*
+  https://playlist-calc.vercel.app/*
   https://your-custom-domain.com/*
   ```
 
@@ -547,7 +547,7 @@ With cache (same playlist) = ~7 units/day (90% saved)
 ## Project Structure
 
 ```
-YouTube_Playlist_Calculator/
+PlaylistCalc/
 │
 ├── public/
 │   └── favicon.svg                 # App favicon
@@ -708,7 +708,7 @@ npm run lint      # Run ESLint
 
 5. Restrict API key referrer to your Vercel URL in Google Cloud Console
 
-**Live URL:** [youtube-playlist-calculator-seven.vercel.app](https://youtube-playlist-calculator-seven.vercel.app)
+**Live URL:** [playlist-calc.vercel.app](https://playlist-calc.vercel.app)
 
 ### Netlify
 
@@ -727,7 +727,7 @@ Build settings:
 Add to `vite.config.ts`:
 ```typescript
 export default defineConfig({
-  base: '/YouTube_Playlist_Calculator/',
+  base: '/PlaylistCalc/',
   // ...
 });
 ```
@@ -829,7 +829,7 @@ Contributions are welcome! 🎉
 ```bash
 # 1. Fork the repo
 # 2. Clone your fork
-git clone https://github.com/YOUR_USERNAME/YouTube_Playlist_Calculator.git
+git clone https://github.com/YOUR_USERNAME/PlaylistCalc.git
 
 # 3. Create feature branch
 git checkout -b feature/amazing-feature
@@ -867,8 +867,8 @@ Free to use, modify, and distribute.
       <strong>Shubham Malik</strong><br/>
       Full-stack developer · Open source enthusiast<br/><br/>
       🌐 GitHub: <a href="https://github.com/subhm2004">@subhm2004</a><br/>
-      📦 Project: <a href="https://github.com/subhm2004/YouTube_Playlist_Calculator">YouTube_Playlist_Calculator</a><br/>
-      🚀 Live: <a href="https://youtube-playlist-calculator-seven.vercel.app">youtube-playlist-calculator-seven.vercel.app</a>
+      📦 Project: <a href="https://github.com/subhm2004/PlaylistCalc">PlaylistCalc</a><br/>
+      🚀 Live: <a href="https://playlist-calc.vercel.app">playlist-calc.vercel.app</a>
     </td>
   </tr>
 </table>

@@ -32,7 +32,7 @@ export default function Header({ compact = false }: HeaderProps) {
             {lang === 'en' ? 'हिं' : 'EN'}
           </button>
           <a
-            href="https://github.com/subhm2004/YouTube_Playlist_Calculator"
+            href="https://github.com/subhm2004/PlaylistCalc"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
