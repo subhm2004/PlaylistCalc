@@ -2,11 +2,13 @@ import { useState, useEffect, useCallback } from 'react';
 import { getVideoTags, saveVideoTags, VideoTag } from '../services/storage';
 
 export function useVideoTags(playlistId: string) {
+  const [trackedPlaylistId, setTrackedPlaylistId] = useState(playlistId);
   const [tags, setTags] = useState<Record<string, VideoTag>>(() => getVideoTags(playlistId));
 
-  useEffect(() => {
+  if (playlistId !== trackedPlaylistId) {
+    setTrackedPlaylistId(playlistId);
     setTags(getVideoTags(playlistId));
-  }, [playlistId]);
+  }
 
   useEffect(() => {
     saveVideoTags(playlistId, tags);

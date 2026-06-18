@@ -198,24 +198,33 @@ async function fetchVideoDetails(videoIds: string[]): Promise<{
   if (!response.ok) throw await parseApiError(response);
 
   const data = await response.json();
-  const fetched: YouTubeVideo[] = (data.items ?? []).map((video: {
-    id: string;
-    snippet: { title: string; thumbnails: { medium?: { url: string }; default: { url: string } }; channelTitle: string; publishedAt: string; description: string };
-    contentDetails: { duration: string };
-    statistics?: { viewCount?: string };
-  }) => ({
-    id: video.id,
-    title: video.snippet.title,
-    duration: video.contentDetails.duration,
-    durationSeconds: parseDuration(video.contentDetails.duration),
-    thumbnail: video.snippet.thumbnails.medium?.url || video.snippet.thumbnails.default.url,
-    channelTitle: video.snippet.channelTitle,
-    publishedAt: video.snippet.publishedAt,
-    viewCount: video.statistics?.viewCount,
-    description: video.snippet.description,
-  }));
+  const byId = new Map<string, YouTubeVideo>();
+  for (const video of data.items ?? []) {
+    const item = video as {
+      id: string;
+      snippet: { title: string; thumbnails: { medium?: { url: string }; default: { url: string } }; channelTitle: string; publishedAt: string; description: string };
+      contentDetails: { duration: string };
+      statistics?: { viewCount?: string };
+    };
+    byId.set(item.id, {
+      id: item.id,
+      title: item.snippet.title,
+      duration: item.contentDetails.duration,
+      durationSeconds: parseDuration(item.contentDetails.duration),
+      thumbnail: item.snippet.thumbnails.medium?.url || item.snippet.thumbnails.default.url,
+      channelTitle: item.snippet.channelTitle,
+      publishedAt: item.snippet.publishedAt,
+      viewCount: item.statistics?.viewCount,
+      description: item.snippet.description,
+    });
+  }
 
-  return { fetched, missing: videoIds.length - fetched.length };
+  const fetched = videoIds
+    .map((id) => byId.get(id))
+    .filter((video): video is YouTubeVideo => video !== undefined);
+
+  const uniqueRequested = new Set(videoIds).size;
+  return { fetched, missing: uniqueRequested - byId.size };
 }
 
 export async function fetchMultiplePlaylists(

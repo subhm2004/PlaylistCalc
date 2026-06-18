@@ -3,13 +3,15 @@ import { YouTubeVideo } from '../types/youtube';
 import { getWatchedIds, saveWatchedIds } from '../services/storage';
 
 export function usePlaylistProgress(playlistId: string, videos: YouTubeVideo[]) {
+  const [trackedPlaylistId, setTrackedPlaylistId] = useState(playlistId);
   const [watchedIds, setWatchedIds] = useState<Set<string>>(
     () => new Set(getWatchedIds(playlistId))
   );
 
-  useEffect(() => {
+  if (playlistId !== trackedPlaylistId) {
+    setTrackedPlaylistId(playlistId);
     setWatchedIds(new Set(getWatchedIds(playlistId)));
-  }, [playlistId]);
+  }
 
   useEffect(() => {
     saveWatchedIds(playlistId, Array.from(watchedIds));

@@ -13,12 +13,22 @@ export default function VirtualVideoList({ videos, renderRow }: VirtualVideoList
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [containerHeight, setContainerHeight] = useState(600);
+  const listKey = videos.map((v) => v.id).join('\0');
 
   const totalHeight = videos.length * ROW_HEIGHT;
   const overscan = 3;
-  const startIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - overscan);
+  const maxScrollTop = Math.max(0, totalHeight - containerHeight);
+  const clampedScrollTop = Math.min(scrollTop, maxScrollTop);
+  const startIndex = Math.max(0, Math.floor(clampedScrollTop / ROW_HEIGHT) - overscan);
   const visibleCount = Math.ceil(containerHeight / ROW_HEIGHT) + overscan * 2;
   const endIndex = Math.min(videos.length, startIndex + visibleCount);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    el.scrollTop = 0;
+    setScrollTop(0);
+  }, [listKey]);
 
   const onScroll = useCallback(() => {
     if (containerRef.current) setScrollTop(containerRef.current.scrollTop);

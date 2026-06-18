@@ -85,6 +85,13 @@ const en = {
   cachedData: 'Cached',
   refreshData: 'Refresh',
   dataRefreshed: 'Playlist data refreshed from YouTube',
+  manageVideos: 'Manage all videos',
+  manageVideosHint: 'Mark watched, add tags, and write notes — saves automatically',
+  searchEditor: 'Search by title, channel, or note...',
+  filterWatched: 'Watched',
+  filterNoted: 'With notes',
+  notePlaceholder: 'Add a personal note...',
+  showingCount: 'Showing',
 };
 
 const hi: typeof en = {
@@ -172,6 +179,13 @@ const hi: typeof en = {
   cachedData: 'Cached',
   refreshData: 'Refresh',
   dataRefreshed: 'YouTube se fresh data aa gaya',
+  manageVideos: 'सभी videos manage करो',
+  manageVideosHint: 'Watched mark करो, tag लगाओ, note लिखो — auto save होता है',
+  searchEditor: 'Title, channel या note से search...',
+  filterWatched: 'Watched',
+  filterNoted: 'Notes वाली',
+  notePlaceholder: 'अपना note लिखो...',
+  showingCount: 'दिख रही हैं',
 };
 
 export const translations = { en, hi };

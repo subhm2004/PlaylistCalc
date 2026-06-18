@@ -159,6 +159,7 @@ function AppContent() {
         )}
         {view.type === 'analyze' && (
           <PlaylistResults
+            key={view.playlist.id}
             playlist={view.playlist}
             playlistUrl={view.url}
             fromCache={view.fromCache}

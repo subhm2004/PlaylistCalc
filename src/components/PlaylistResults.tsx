@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import {
   Clock, Video, Eye, Calendar, Search,
   ArrowLeft, ExternalLink, BarChart3,
@@ -13,8 +13,10 @@ import PlaylistAnalytics from './PlaylistAnalytics';
 import ProgressBar, { VideoCheckbox } from './ProgressBar';
 import VirtualVideoList, { VideoTagBadge } from './VirtualVideoList';
 import QRCodeModal from './QRCodeModal';
+import PlaylistVideoEditor from './PlaylistVideoEditor';
 import { usePlaylistProgress } from '../hooks/usePlaylistProgress';
 import { useVideoTags } from '../hooks/useVideoTags';
+import { useVideoNotes } from '../hooks/useVideoNotes';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useToast } from '../contexts/ToastContext';
@@ -49,12 +51,13 @@ export default function PlaylistResults({
   const [sortBy, setSortBy] = useState<'duration' | 'title' | 'published'>('duration');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [durationFilter, setDurationFilter] = useState<DurationFilter>('all');
-  const [showWatched, setShowWatched] = useState(true);
+  const [unwatchedOnly, setUnwatchedOnly] = useState(false);
   const [showQR, setShowQR] = useState(false);
   const [favorited, setFavorited] = useState(() => isFavorite(playlist.id));
 
   const progress = usePlaylistProgress(playlist.id, playlist.videos);
-  const { tags, cycleTag } = useVideoTags(playlist.id);
+  const { tags, cycleTag, setTag } = useVideoTags(playlist.id);
+  const { notes, setNote } = useVideoNotes(playlist.id);
 
   useKeyboardShortcuts({
     onSearch: () => searchRef.current?.focus(),
@@ -72,13 +75,15 @@ export default function PlaylistResults({
       (!shortest || video.durationSeconds < shortest.durationSeconds) ? video : shortest, null),
   };
 
-  const filteredAndSortedVideos = playlist.videos
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+
+  const filteredAndSortedVideos = useMemo(() => playlist.videos
     .filter((video) => {
-      const matchesSearch =
-        video.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        video.channelTitle.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesSearch = !normalizedSearch ||
+        video.title.toLowerCase().includes(normalizedSearch) ||
+        (video.channelTitle?.toLowerCase().includes(normalizedSearch) ?? false);
       const matchesDuration = matchesDurationFilter(video.durationSeconds, durationFilter);
-      const matchesWatched = showWatched || !progress.watchedIds.has(video.id);
+      const matchesWatched = !unwatchedOnly || !progress.watchedIds.has(video.id);
       return matchesSearch && matchesDuration && matchesWatched;
     })
     .sort((a, b) => {
@@ -89,7 +94,7 @@ export default function PlaylistResults({
         case 'published': comparison = new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime(); break;
       }
       return sortOrder === 'asc' ? comparison : -comparison;
-    });
+    }), [playlist.videos, normalizedSearch, durationFilter, unwatchedOnly, progress.watchedIds, sortBy, sortOrder]);
 
   const copySummary = async () => {
     const text = buildSummaryText(playlist, progress.watchedCount, progress.remainingDuration);
@@ -278,14 +283,17 @@ export default function PlaylistResults({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {DURATION_FILTER_KEYS.map((f) => (
-            <button key={f.value} onClick={() => setDurationFilter(f.value)}
+            <button key={f.value} type="button" onClick={() => setDurationFilter(f.value)}
               className={`rounded-lg px-3 py-1 text-xs font-medium ${durationFilter === f.value ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'border border-zinc-200 text-zinc-600 dark:border-zinc-700'}`}>
               {f.value === 'all' ? t('filterAll') : f.labelKey}
             </button>
           ))}
-          <button onClick={() => setShowWatched((v) => !v)}
-            className={`rounded-lg px-3 py-1 text-xs font-medium ${!showWatched ? 'bg-emerald-600 text-white' : 'border border-zinc-200 text-zinc-600 dark:border-zinc-700'}`}>
-            {showWatched ? t('hideWatched') : t('unwatchedOnly')}
+          <button
+            type="button"
+            onClick={() => setUnwatchedOnly((v) => !v)}
+            className={`rounded-lg px-3 py-1 text-xs font-medium ${unwatchedOnly ? 'bg-emerald-600 text-white' : 'border border-zinc-200 text-zinc-600 dark:border-zinc-700'}`}
+          >
+            {t('unwatchedOnly')}
           </button>
         </div>
       </div>
@@ -306,6 +314,18 @@ export default function PlaylistResults({
           </div>
         )}
       </div>
+
+      <PlaylistVideoEditor
+        videos={playlist.videos}
+        watchedIds={progress.watchedIds}
+        tags={tags}
+        notes={notes}
+        onToggleWatched={progress.toggle}
+        onSetTag={setTag}
+        onSetNote={setNote}
+        onMarkAll={progress.markAll}
+        onClearAll={progress.clearAll}
+      />
 
       {showQR && <QRCodeModal url={playlistLink} title={playlist.title} onClose={() => setShowQR(false)} />}
     </div>

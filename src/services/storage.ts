@@ -4,6 +4,7 @@ const HISTORY_KEY = 'playlistcalc_history';
 const FAVORITES_KEY = 'playlistcalc_favorites';
 const PROGRESS_PREFIX = 'playlistcalc_progress_';
 const TAGS_PREFIX = 'playlistcalc_tags_';
+const NOTES_PREFIX = 'playlistcalc_notes_';
 const MAX_HISTORY = 8;
 
 export type VideoTag = 'important' | 'skip' | null;
@@ -109,6 +110,19 @@ export function getVideoTags(playlistId: string): Record<string, VideoTag> {
 
 export function saveVideoTags(playlistId: string, tags: Record<string, VideoTag>) {
   localStorage.setItem(`${TAGS_PREFIX}${playlistId}`, JSON.stringify(tags));
+}
+
+export function getVideoNotes(playlistId: string): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(`${NOTES_PREFIX}${playlistId}`);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveVideoNotes(playlistId: string, notes: Record<string, string>) {
+  localStorage.setItem(`${NOTES_PREFIX}${playlistId}`, JSON.stringify(notes));
 }
 
 export function entryFromPlaylist(playlist: YouTubePlaylist, url: string): PlaylistHistoryEntry {
